@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management SOP Flowchart</title>
+    <script>
+        // Collapsible section logic
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.collapsible-toggle').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const section = btn.closest('.process-section');
+                    const content = section.querySelector('.process-content');
+                    content.style.display = (content.style.display === 'none') ? 'block' : 'none';
+                    btn.textContent = content.style.display === 'none' ? 'Show Details' : 'Hide Details';
+                });
+            });
+            // Tooltips
+            document.querySelectorAll('[data-tooltip]').forEach(function(el) {
+                el.addEventListener('mouseenter', function() {
+                    let tip = document.createElement('div');
+                    tip.className = 'custom-tooltip';
+                    tip.textContent = el.getAttribute('data-tooltip');
+                    document.body.appendChild(tip);
+                    const rect = el.getBoundingClientRect();
+                    tip.style.left = rect.left + window.scrollX + 'px';
+                    tip.style.top = rect.bottom + window.scrollY + 5 + 'px';
+                    el._tooltip = tip;
+                });
+                el.addEventListener('mouseleave', function() {
+                    if (el._tooltip) {
+                        el._tooltip.remove();
+                        el._tooltip = null;
+                    }
+                });
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .process-section {
+            margin-bottom: 50px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .process-header {
+            padding: 20px 30px;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+        }
+
+        .create-user .process-header {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+
+        .edit-user .process-header {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+        }
+
+        .deactivate-user .process-header {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+        }
+
+        .process-content {
+            background: #f8f9fa;
+            padding: 30px;
+        }
+
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .step:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .create-user .step { border-left-color: #4CAF50; }
+        .edit-user .step { border-left-color: #2196F3; }
+        .deactivate-user .step { border-left-color: #f44336; }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .create-user .step-number { background: #4CAF50; }
+        .edit-user .step-number { background: #2196F3; }
+        .deactivate-user .step-number { background: #f44336; }
+
+        .step h3 {
+            margin: 10px 0;
+            color: #333;
+            font-size: 1.2em;
+        }
+
+        .step p {
+            margin: 8px 0;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .substeps {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .substep {
+            background: #f0f4f8;
+            margin: 8px 0;
+            padding: 12px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #e0e6ed;
+            font-size: 0.95em;
+        }
+
+        .important {
+        .custom-tooltip {
+            position: absolute;
+            background: #222;
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 5px;
+            font-size: 0.95em;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            pointer-events: none;
+            white-space: pre-line;
+        }
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+
+        .note {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        .decision {
+            background: #e7f3ff;
+            border-left-color: #007bff;
+            position: relative;
+        }
+
+        .decision::before {
+            content: "?";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .arrow {
+            text-align: center;
+            color: #666;
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+
+        .parallel-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .access-levels {
+            margin-top: 40px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        .access-levels h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .access-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            border-top: 4px solid;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .access-card:nth-child(1) { border-top-color: #28a745; }
+        .access-card:nth-child(2) { border-top-color: #ffc107; }
+        .access-card:nth-child(3) { border-top-color: #dc3545; }
+        .access-card:nth-child(4) { border-top-color: #6f42c1; }
+        .access-card:nth-child(5) { border-top-color: #fd7e14; }
+
+        .access-card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .access-level {
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            color: #495057;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .parallel-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Management SOP Flowchart</h1>
+            <p>Version 1.0.0 - September 12, 2025</p>
+        </div>
+
+        <div class="content">
+            <!-- USER CREATION PROCESS -->
+            <div class="process-section create-user">
+                <div class="process-header">
+                    🆕 USER CREATION PROCESS
+                    <button class="collapsible-toggle" style="margin-left:20px; padding:6px 16px; border:none; border-radius:5px; background:#4CAF50; color:white; cursor:pointer; font-size:0.9em;">Hide Details</button>
+                </div>
+                <div class="process-content" style="display:block;">
+                    <div class="flowchart">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>SailPoint Access Request</h3>
+                            <div class="substeps">
+                                <div class="substep">Access SailPoint Portal: <strong>https://access.morningstar.com/identityiq/login.jsf?prompt=true</strong></div>
+                                <div class="substep">Navigate to "Manage Access"</div>
+                                <div class="substep">Select team members requiring access</div>
+                                <div class="substep important" data-tooltip="This is the group for all ShrinQ users. Submitting here ensures correct access.">Submit request under <strong>"SUST_ShrinQ_Users"</strong> group</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Wait for Processing</h3>
+                            <div class="substeps">
+                                <div class="substep note">Request processing: <strong>1-2 hours</strong></div>
+                                <div class="substep note">Changes reflection: <strong>1-2 hours after approval</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h3>Create User in User Management</h3>
+                            <div class="substeps">
+                                <div class="substep">Click <strong>"New User"</strong> button</div>
+                                <div class="substep">Click <strong>"Continue"</strong> in dialog box</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h3>Fill Required Details</h3>
+                            <div class="substeps">
+                                <div class="substep important"><strong>Name & Email:</strong> Must match Okta credentials</div>
+                                <div class="substep"><strong>User ID & Username:</strong> Auto-populated</div>
+                                <div class="substep">Select: Designation, Access Level, Team, Region, Ramping Status, Sub-Team</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step decision">
+                            <div class="step-number">5</div>
+                            <h3>Determine User Role for Mapping</h3>
+                            <div class="parallel-section">
+                                <div class="substep important">
+                                    <strong>If Analyst/Senior Analyst:</strong><br>
+                                    Map under Team Lead
+                                </div>
+                                <div class="substep important">
+                                    <strong>If Team Lead:</strong><br>
+                                    Map under Manager
+                                </div>
+                            </div>
+                            <div class="substep warning" data-tooltip="If mapped incorrectly, reporting and approvals may break for this user."><strong>CRITICAL:</strong> Incorrect mapping affects reporting hierarchy!</div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <h3>Review & Finalize</h3>
+                            <div class="substeps">
+                                <div class="substep">Use Review Tab to verify all details</div>
+                                <div class="substep decision" data-tooltip="You can set a future date for when the user should become active."><strong>Schedule Option:</strong> Click "Schedule Changes" to set effective date (optional)</div>
+                                <div class="substep">Click <strong>"Create User"</strong> to complete</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USER EDITING PROCESS -->
+            <div class="process-section edit-user">
+                <div class="process-header">
+                    ✏️ USER EDITING PROCESS
+                    <button class="collapsible-toggle" style="margin-left:20px; padding:6px 16px; border:none; border-radius:5px; background:#2196F3; color:white; cursor:pointer; font-size:0.9em;">Hide Details</button>
+                </div>
+                <div class="process-content" style="display:block;">
+                    <div class="flowchart">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Select User to Edit</h3>
+                            <div class="substeps">
+                                <div class="substep">Select from Active Users Pane (left side)</div>
+                                <div class="substep">OR use search bar to find user by name</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Start Editing Process</h3>
+                            <div class="substeps">
+                                <div class="substep">Click <strong>"Edit"</strong> button</div>
+                                <div class="substep">Click <strong>"Continue"</strong> in dialog box</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step decision">
+                            <div class="step-number">3</div>
+                            <h3>Type of Edit Required?</h3>
+                            <div class="parallel-section">
+                                <div class="substep">
+                                    <strong>Regular User Edit</strong><br>
+                                    Standard field updates
+                                </div>
+                                <div class="substep important">
+                                    <strong>Leap Movement</strong><br>
+                                    Team change process
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">4A</div>
+                            <h3>Regular User Edit</h3>
+                            <div class="substeps">
+                                <div class="substep important"><strong>Name & Email:</strong> Must match Okta credentials</div>
+                                <div class="substep">Update: Designation, Access Level, Team, Region, Ramping Status, Sub-Team</div>
+                                <div class="substep warning" data-tooltip="Always map users to the correct reporting line for accurate hierarchy."><strong>Mapped Under:</strong> Analyst/Sr.Analyst → Team Lead, Team Lead → Manager</div>
+                                <div class="substep">Click <strong>"Save Changes"</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4B</div>
+                            <h3>Leap Movement Process</h3>
+                            <div class="substeps">
+                                <div class="substep important"><strong>Step 1 - Team Lead A:</strong></div>
+                                <div class="substep">• Update Team (e.g., Team B)</div>
+                                <div class="substep">• Update Sub-Team (Team B if required)</div>
+                                <div class="substep">• Update Mapped Under (Team Lead of Team B)</div>
+                                <div class="substep">• Save changes</div>
+                                <div class="substep important"><strong>Step 2 - Team Lead B:</strong></div>
+                                <div class="substep">• Review updated fields</div>
+                                <div class="substep">• Add/edit missing details</div>
+                                <div class="substep warning"><strong>Note:</strong> New Team Lead must be added first by Team B Manager/ERG Manager</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <h3>Review & Finalize</h3>
+                            <div class="substeps">
+                                <div class="substep">Use Review Tab to see old vs new values</div>
+                                <div class="substep decision"><strong>Schedule Option:</strong> Set effective date if needed</div>
+                                <div class="substep note" data-tooltip="If you need to backdate changes, reach out to the DIA Team for support."><strong>Back Dating:</strong> Not supported - contact DIA Team</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USER DEACTIVATION PROCESS -->
+            <div class="process-section deactivate-user">
+                <div class="process-header">
+                    🚫 USER DEACTIVATION PROCESS
+                    <button class="collapsible-toggle" style="margin-left:20px; padding:6px 16px; border:none; border-radius:5px; background:#f44336; color:white; cursor:pointer; font-size:0.9em;">Hide Details</button>
+                </div>
+                <div class="process-content" style="display:block;">
+                    <div class="flowchart">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Start Deactivation Process</h3>
+                            <div class="substeps">
+                                <div class="substep">Click <strong>"Manage Status"</strong> button</div>
+                                <div class="substep">Click <strong>"Continue"</strong> in dialog box</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Find User to Deactivate</h3>
+                            <div class="substeps">
+                                <div class="substep">Search for the user by name</div>
+                                <div class="substep">Select the user from search results</div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step decision">
+                            <div class="step-number">3</div>
+                            <h3>Check User Role</h3>
+                            <div class="decision-info" data-tooltip="You must reassign all users before deactivating a Team Lead or Manager.">
+                                💡 <strong>Critical Check:</strong> Team Leads and Managers cannot be deactivated if they have users reporting to them. This maintains system integrity and prevents orphaned user accounts.
+                            </div>
+                            <div class="parallel-section">
+                                <div class="substep">
+                                    <strong>Regular User</strong><br>
+                                    Proceed to deactivation
+                                </div>
+                                <div class="substep warning">
+                                    <strong>Team Lead/Manager</strong><br>
+                                    Has users mapped under them
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="arrow">⬇️</div>
+
+                        <div class="step">
+                            <div class="step-number">4A</div>
+                            <h3>Regular User Deactivation</h3>
+                            <div class="substeps">
+                                <div class="substep">Click <strong>"Deactivate"</strong> button</div>
+                                <div class="substep">Confirm deactivation</div>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4B</div>
+                            <h3>Team Lead/Manager Deactivation</h3>
+                            <div class="substeps">
+                                <div class="substep warning" data-tooltip="You cannot deactivate until all users are reassigned."><strong>MANDATORY STEP:</strong> Reassign all mapped users first</div>
+                                <div class="substep">• Identify all users mapped under this Team Lead/Manager</div>
+                                <div class="substep">• Reassign each user to another Team Lead/Manager</div>
+                                <div class="substep">• Verify reassignment is complete</div>
+                                <div class="substep">• Only then proceed with deactivation</div>
+                                <div class="substep">Click <strong>"Deactivate"</strong> button</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCESS LEVELS REFERENCE -->
+            <div class="access-levels">
+                <h2>🔐 User Access Levels Reference</h2>
+                <div class="access-grid">
+                    <div class="access-card">
+                        <h3>Analyst</h3>
+                        <div class="access-level">Basic Access</div>
+                        <p>• Create and submit timesheets<br>
+                        • Cannot approve/reject others<br>
+                        • No admin functions</p>
+                    </div>
+                    <div class="access-card">
+                        <h3>Approver</h3>
+                        <div class="access-level">Limited Approval</div>
+                        <p>• View, approve, reject team timesheets<br>
+                        • Timesheet-related data access<br>
+                        • Cannot create own timesheets</p>
+                    </div>
+                    <div class="access-card">
+                        <h3>Manager</h3>
+                        <div class="access-level">Semi-Administrative</div>
+                        <p>• Partial admin panel access<br>
+                        • User management & configurations<br>
+                        • Cannot submit timesheets</p>
+                    </div>
+                    <div class="access-card">
+                        <h3>ERG Manager</h3>
+                        <div class="access-level">Full Administrative</div>
+                        <p>• Complete admin control<br>
+                         • User management & configurations<br>
+                        • See all current team users<br>
+                        • Cannot submit timesheets</p>
+                    </div>
+                    <div class="access-card">
+                        <h3>Proxy</h3>
+                        <div class="access-level">Hybrid Access</div>
+                        <p>• Create/edit own timesheets<br>
+                        • Approve for assigned users<br>
+                        • Limited management scope</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
